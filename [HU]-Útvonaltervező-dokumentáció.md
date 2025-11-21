@@ -1,48 +1,137 @@
-Mi is ez pontosan?
- - Ez a ROS 2 Humble csomag egy C++ nyelven írt alkalmazás, amely procedurálisan generál több be- és kijáratos labirintusokat, majd megoldja őket. Az A* (A-star) algoritmust használja a legrövidebb út megtalálására, és egy Mélységi Bejárást (Depth-First Search) az összes lehetséges megoldás megszámolására. Az eredmények RViz 2-ben kerülnek vizualizálásra.
+# 🤖 ROS 2 Labirintus útvonaltervező és vizualizáló
 
-Jellemzők
- - Nyelv: C++
- - Platform: ROS 2 Humble (Build típus: ament_cmake)
- - Vizualizáció: RViz 2 (nav_msgs/OccupancyGrid, visualization_msgs/MarkerArray)
+> **Rövid leírás:** Ez a **ROS 2 Humble** csomag egy **C++** nyelven írt, nagy teljesítményű alkalmazás, amely procedurálisan generál komplex, több be- és kijáratos labirintusokat, majd megoldja őket. A vizualizáció valós időben történik **RViz 2** környezetben.
 
-Algoritmusok:
- - A* (A-star): Garantáltan a legrövidebb útvonalat találja meg.
- - Depth-First Search (DFS - Mélységi Bejárás): Megszámolja az összes lehetséges, nem-hurkolt útvonalat.
+---
 
-Labirintus Generátor:
- - Procedurális generálás (Recursive Backtracker).
- - Több, véletlenszerűen generált be- és kijárat.
- - Igény szerint változtatható generálási méret.
+## 🌟 Jellemzők
 
-Futtatási Módok:
- - Automatikus: 10 másodpercenként újratervezés (rclcpp::Timer).
- - Manuális 100x100 mód: Külső parancsra generál egy 100x100-as labirintust a megoldás vizualizációjával, de a lehetséges útak kiszámolása nélkül. - A túl nagy méretű ponthalmaz túl sok lehetséges útvonalat rejt amely tervezési ideje jelentősen magas. (rclcpp::Service).
+| Kategória | Részletek |
+| :--- | :--- |
+| **💻 Nyelv** | C++ |
+| **🐢 Platform** | ROS 2 Humble (`ament_cmake` build típus) |
+| **👁️ Vizualizáció** | RViz 2 (`nav_msgs/OccupancyGrid`, `visualization_msgs/MarkerArray`) |
 
-Kód Struktúra:
- - Többszálú végrehajtó (MultiThreadedExecutor) a holtpont elkerülésére.
- - Színes terminál logolás a jobb olvashatóságért.
- - Tiszta szétválasztás: MazeSolver (logika) és PathfinderNode (ROS).
+---
 
-Fájlstruktúra
- images/
-        101x101_grid.png - Bemutató kép a 100x100-as generálási módrol.
- include/
-         maze_solver.hpp - A labirintus generálás és az algoritmusok (A*, DFS) logikája. Nem ROS-függő.
-         pathfinder_node.hpp - A ROS 2 Node osztály deklarációja automatikus mód esetén.
-         pathfinder_node_100.hpp - A ROS 2 Node osztály deklarációja 100x100 mód esetén.
-   src/
-       maze_solver.cpp - A MazeSolver implementációja.
-       pathfinder_node.cpp - A ROS 2 Node implementációja autómatikus mód esetén (időzítők, publisherek, szerviz).
-       pathfinder_node_100.cpp - A ROS 2 Node implementációja 100x100 mód esetén (időzítők, publisherek, szerviz).
-       pathfinder_node_main.cpp - A main() függvény, ami elindítja a node-ot.
- .gitignore
- CMakeLists.txt - Csomag definiciói.
- LICENSE - Licensz.
- README.md - Rövid bemutatás a csomagról és a futtatási lépések definiálása magyar illetve angol nyelven.
- package.xml - Csomag definíciói.
+## 🧠 Algoritmusok
 
-📄 Licenc
- - Ez a projekt az MIT Licenc alatt van publikálva.
+A csomag két különböző megközelítést alkalmaz a labirintusok elemzésére:
 
-....
+* **🟢 A\* (A-star):**
+    * *Cél:* Hatékonyság.
+    * *Eredmény:* Garantáltan megtalálja a **legrövidebb útvonalat** a kezdő- és végpont között.
+* **🟠 Depth-First Search (DFS - Mélységi Bejárás):**
+    * *Cél:* Teljesség.
+    * *Eredmény:* Megszámolja az **összes lehetséges**, nem-hurkolt útvonalat a labirintusban.
+
+---
+
+## 🏗️ Labirintus Generátor
+
+A generálás a háttérben az alábbi logikát követi:
+
+* **Módszer:** Procedurális generálás (*Recursive Backtracker* algoritmus).
+* **Bemenetek/Kimenetek:** Több, véletlenszerűen elhelyezett bejárat és kijárat.
+* **Dinamika:** Igény szerint változtatható generálási méret.
+
+### 📊 Működési Folyamat
+
+```mermaid
+graph TD
+    A[Start] --> B{Mód kiválasztása}
+    B -- Automatikus --> C[⏱️ Időzítő Trigger]
+    B -- Manuális --> D[🛠️ Service Hívás]
+    
+    C --> E[Labirintus Generálása]
+    D --> E
+    
+    E --> F{Generálás Típusa}
+    F -- Normál --> G[A* és DFS Számítás]
+    F -- 100x100 Nagy Méret --> H[Csak Vizualizáció & A*]
+    
+    G --> I[RViz Publikálás]
+    H --> I
+    
+    I --> J((RViz 2 Megjelenítés))
+    
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style G fill:#bbf,stroke:#333,stroke-width:2px
+    style H fill:#bfb,stroke:#333,stroke-width:2px
+    style J fill:#f96,stroke:#333,stroke-width:4px
+```
+
+---
+
+## ⚙️ Futtatási Módok
+
+### 1. 🔄 Automatikus Mód
+* **Működés:** Folyamatos újratervezés.
+* **Trigger:** `rclcpp::Timer` (10 másodpercenként).
+* **Funkció:** Generálás + Teljes megoldás keresés.
+
+### 2. 🛠️ Manuális "100x100" Mód
+* **Működés:** Külső parancsra (On-Demand).
+* **Trigger:** `rclcpp::Service`.
+* **Funkció:** Létrehoz egy masszív, **100x100-as labirintust**.
+* **Figyelem:** ⚠️ *A túl nagy méretű ponthalmaz miatt a "lehetséges utak" (DFS) kiszámítása itt le van tiltva a tervezési idő optimalizálása érdekében.*
+
+---
+
+## 🧩 Kód Struktúra
+
+A szoftver architektúrája a modularitásra és a teljesítményre összpontosít.
+
+* **🚀 MultiThreadedExecutor:** Többszálú végrehajtó a holtpontok (deadlock) elkerülése és a gördülékeny futás érdekében.
+* **🎨 Színes Logolás:** A terminál kimenet formázott és színezett a könnyebb debuggolásért.
+* **Tiszta szétválasztás:** A logika (`MazeSolver`) teljesen független a ROS kommunikációtól (`PathfinderNode`).
+
+### Osztály Kapcsolatok
+
+```mermaid
+classDiagram
+    class PathfinderNode {
+        +Timer_callback()
+        +Service_callback()
+        +Publisher_OccupancyGrid
+        +Publisher_MarkerArray
+    }
+    
+    class MazeSolver {
+        +GenerateMaze()
+        +SolveAStar()
+        +SolveDFS()
+        -grid_data
+    }
+    
+    class ROS2_Executor {
+        +MultiThreadedExecutor
+    }
+
+    ROS2_Executor --> PathfinderNode : Executes
+    PathfinderNode --> MazeSolver : Uses Logic
+```
+
+---
+
+## 📂 Fájlstruktúra
+
+```plaintext
+📦 var_kqt_feleves
+ ┣ 📂 images
+ ┃ ┗ 📜 101x101_grid.png        # Bemutató kép a 100x100-as módról
+ ┣ 📂 include
+ ┃ ┣ 📜 maze_solver.hpp         # Tiszta C++ logika (A*, DFS, Gen) - ROS független
+ ┃ ┣ 📜 pathfinder_node.hpp     # ROS 2 Node deklaráció (Auto mód)
+ ┃ ┗ 📜 pathfinder_node_100.hpp # ROS 2 Node deklaráció (100x100 mód)
+ ┣ 📂 src
+ ┃ ┣ 📜 maze_solver.cpp         # Algoritmusok implementációja
+ ┃ ┣ 📜 pathfinder_node.cpp     # Auto Node (Timer, Pub, Srv)
+ ┃ ┣ 📜 pathfinder_node_100.cpp # Manual Node (Pub, Srv)
+ ┃ ┗ 📜 pathfinder_node_main.cpp # Main entry point
+ ┣ 📜 .gitignore
+ ┣ 📜 CMakeLists.txt            # Build konfiguráció
+ ┣ 📜 LICENSE                   # MIT Licenc
+ ┣ 📜 README.md                 # Dokumentáció (HU/EN)
+ ┗ 📜 package.xml               # Csomag definíciók
+```
