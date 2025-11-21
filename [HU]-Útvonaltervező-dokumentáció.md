@@ -126,9 +126,9 @@ classDiagram
  ┃ ┗ 📜 pathfinder_node_100.hpp # ROS 2 Node deklaráció (100x100 mód)
  ┣ 📂 src
  ┃ ┣ 📜 maze_solver.cpp         # Algoritmusok implementációja
- ┃ ┣ 📜 pathfinder_node.cpp     # Auto Node (Timer, Pub, Srv)
- ┃ ┣ 📜 pathfinder_node_100.cpp # Manual Node (Pub, Srv)
- ┃ ┗ 📜 pathfinder_node_main.cpp # Main entry point
+ ┃ ┣ 📜 pathfinder_node.cpp     # Autómatkius mód (Időzítő, Publisher, Service)
+ ┃ ┣ 📜 pathfinder_node_100.cpp # Manual Node (Publisher, Service)
+ ┃ ┗ 📜 pathfinder_node_main.cpp # Fő futtatási Node
  ┣ 📜 .gitignore
  ┣ 📜 CMakeLists.txt            # Build konfiguráció
  ┣ 📜 LICENSE                   # MIT Licenc
