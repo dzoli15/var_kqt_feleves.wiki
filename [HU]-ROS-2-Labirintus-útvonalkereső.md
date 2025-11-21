@@ -36,3 +36,5 @@ Kódstruktúra [A projekt logikailag két fő részre van bontva a tiszta kód �
 
 📄 Licenc
  - Ez a projekt az MIT Licenc alatt van publikálva.
+
+....
