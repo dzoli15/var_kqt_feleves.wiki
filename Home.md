@@ -11,6 +11,6 @@ This is the official documentation for the **ROS 2 Maze Path Planner and Visuali
 
 | 🇬🇧 **English** | 🇭🇺 **Magyar** |
 | :---: | :---: |
-| 📘 [**Read Documentation**](EN-Path-Planner-Documentation) | 📕 [**Dokumentáció olvasása**](HU-Útvonaltervező-dokumentáció) |
+| 📘 [**Read Documentation**](%5BEN%5D-Path-Planner-Documentation) | 📕 [**Dokumentáció olvasása**](%5BHU%5D-Útvonaltervező-dokumentáció) |
 
 ---
