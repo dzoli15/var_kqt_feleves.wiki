@@ -167,7 +167,7 @@ The system has two completely distinct "personalities".
 | :--- | :---: | :---: |
 | **Map Size** | 15 x 15 (Small) | 100 x 100 (Huge) |
 | **Generation** | ✅ Yes | ✅ Yes |
-| **A* Search** | ✅ Yes (Shortest Path) | ❌ Disabled |
+| **A* Search** | ✅ Yes (Shortest Path) | Setting up |
 | **DFS Search** | ✅ Yes (All Paths) | ❌ Disabled |
 | **Update Rate** | 10 seconds | 5 seconds |
 | **Topic Namespace** | `/map_grid` | `/map_grid_100` |
