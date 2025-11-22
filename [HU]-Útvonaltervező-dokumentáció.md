@@ -38,7 +38,7 @@ flowchart TD
     Node1 ==>|/map_grid| RViz
     Node2 ==>|/map_grid_100| RViz
 
-    style Core_Logic fill:#e1f5fe,stroke:#01579b
+    style Core_Logic fill:#e1f5fe,stroke:#ffffff
     style ROS_Layer fill:#e8f5e9,stroke:#2e7d32
     style Visualization fill:#fff3e0,stroke:#ef6c00
 ```
