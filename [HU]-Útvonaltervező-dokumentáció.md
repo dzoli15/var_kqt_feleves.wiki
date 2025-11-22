@@ -167,7 +167,7 @@ A rendszer két teljesen különálló "személyiséggel" rendelkezik.
 | :--- | :---: | :---: |
 | **Térkép Méret** | 15 x 15 (Kicsi) | 100 x 100 (Hatalmas) |
 | **Generálás** | ✅ Igen | ✅ Igen |
-| **A* Keresés** | ✅ Igen (Legrövidebb út) | ❌ Letiltva |
+| **A* Keresés** | ✅ Igen (Legrövidebb út) | Készül |
 | **DFS Keresés** | ✅ Igen (Minden út) | ❌ Letiltva |
 | **Frissítési Ráta** | 10 másodperc | 5 másodperc |
 | **Topic Névtér** | `/map_grid` | `/map_grid_100` |
