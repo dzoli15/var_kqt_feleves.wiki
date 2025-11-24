@@ -12,7 +12,7 @@ The software design follows the principles of **modularity** and **separation of
 
 ```mermaid
 flowchart TD
-    subgraph Core_Logic ["🧠 C++ Business Logic"]
+    subgraph Core_Logic ["🧠 **C++ Logic**"]
         direction TB
         MS[MazeSolver]
         Gen[Generator]
@@ -23,13 +23,13 @@ flowchart TD
         MS --> Algo2
     end
 
-    subgraph ROS_Layer ["🤖 ROS 2 Wrappers"]
+    subgraph ROS_Layer ["🤖 **ROS 2 Wrappers**"]
         direction TB
         Node1[PathfinderNode<br>Education Mode]
         Node2[PathfinderNode100<br>Demo Mode]
     end
 
-    subgraph Visualization ["👁️ Visualization"]
+    subgraph Visualization ["👁️ **Visualization**"]
         RViz[RViz 2]
     end
 
@@ -38,9 +38,11 @@ flowchart TD
     Node1 ==>|/map_grid| RViz
     Node2 ==>|/map_grid_100| RViz
 
-    style Core_Logic fill:#e1f5fe,stroke:#01579b
-    style ROS_Layer fill:#e8f5e9,stroke:#2e7d32
-    style Visualization fill:#fff3e0,stroke:#ef6c00
+    style Core_Logic fill:#e1f5fe,stroke:#01579b,color:#000000
+    style ROS_Layer fill:#e8f5e9,stroke:#2e7d32,color:#000000
+    style Visualization fill:#fff3e0,stroke:#ef6c00,color:#000000
+    
+    classDef default color:#000000,fill:#ffffff,stroke:#333;
 ```
 
 ### 📂 File Structure Analysis
