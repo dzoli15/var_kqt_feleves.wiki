@@ -154,12 +154,42 @@ Az **Oktatási módban** a rendszer a legrövidebb utat keresi.
 * **Heurisztika:** Mivel a labirintusban átlós lépés tilos, a **Manhattan távolságot** (L1 norma) alkalmazzuk:
     $$h(n) = |x_{start} - x_{cel}| + |y_{start} - y_{cel}|$$
 
+#### 🎯 Eredmény: A Legrövidebb Út
+Az algoritmus egyetlen, optimális útvonalat talál meg (pirossal jelölve).
+
+<div align="center">
+  <img src="https://github.com/dzoli15/var_kqt_feleves/blob/main/images/1_lehetsege_utvonal_maze.png?raw=true" width="25%" style="border-radius: 10px; box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);">
+</div>
+
+<details>
+<summary>💻 A* Terminal Részlet (Kép)</summary>
+<br>
+<div align="center">
+  <img src="https://github.com/dzoli15/var_kqt_feleves/blob/main/images/1_lehetseges_utvonal.png?raw=true" width="80%" style="border-radius: 6px; border: 1px solid #ddd;">
+</div>
+</details>
+
 > ⚠️ **Fejlesztői Megjegyzés:** Az algoritmus `AStarNode*` nyers pointereket használ. Bár a függvény végén van takarítás (`delete`), ez "exception-unsafe". Jövőbeli fejlesztésként `std::unique_ptr` bevezetése javasolt.
 
 ### 3.3 🔍 Keresés: DFS (Mélységi Bejárás)
 A `findAllPathsDFS` célja nem a hatékonyság, hanem a **teljesség**. Megkeresi az *összes* lehetséges, nem önmagába visszatérő utat.
 * **Módszer:** Klasszikus rekurzió.
 * **Biztonsági Zár:** Ez a funkció a **Bemutató módban (100x100) le van tiltva**, mivel a rengeteg elágazás miatt a futási idő és a memóriaigény exponenciálisan nőne.
+
+#### 🌳 Eredmény: Minden Lehetséges Útvonal
+A DFS feltérképezi az összes létező megoldást (a képen a sűrű hálózat). Ez demonstrálja a gráf összetettségét.
+
+<div align="center">
+  <img src="https://github.com/dzoli15/var_kqt_feleves/blob/main/images/sok_lehetseges_utvonal_maze.png?raw=true" width="25%" style="border-radius: 10px; box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);">
+</div>
+
+<details>
+<summary>💻 DFS (Rekurzív) Terminal Részlet (Kép)</summary>
+<br>
+<div align="center">
+  <img src="https://github.com/dzoli15/var_kqt_feleves/blob/main/images/sok_lehetseges_utvonal.png?raw=true" width="80%" style="border-radius: 6px; border: 1px solid #ddd;">
+</div>
+</details>
 
 ---
 
@@ -171,10 +201,31 @@ A rendszer két teljesen különálló "személyiséggel" rendelkezik.
 | :--- | :---: | :---: |
 | **Térkép Méret** | 15 x 15 (Kicsi) | 100 x 100 (Hatalmas) |
 | **Generálás** | ✅ Igen | ✅ Igen |
-| **A* Keresés** | ✅ Igen (Legrövidebb út) | Készül |
+| **A* Keresés** | ✅ Igen (Legrövidebb út) | ✅ Igen (Legrövidebb út) |
 | **DFS Keresés** | ✅ Igen (Minden út) | ❌ Letiltva |
 | **Frissítési Ráta** | 10 másodperc | 5 másodperc |
 | **Topic Névtér** | `/map_grid` | `/map_grid_100` |
+
+### 📸 Vizualizációs Galéria: Méretek és Módok
+
+Itt látható a különbség a két működési mód léptéke között.
+
+| 🎓 Automatikus Mód (15x15) | 🏗️ Bemutató Mód (100x100) |
+| :---: | :---: |
+| **Kompakt, oktatási célú nézet** | **Nagy teljesítményű stressz-teszt** |
+| <img src="https://github.com/dzoli15/var_kqt_feleves/blob/main/images/automatic_generate.png?raw=true" width="40%" style="border-radius: 10px; box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);"> | <img src="https://github.com/dzoli15/var_kqt_feleves/blob/main/images/100_utvonal_maze.png?raw=true" width="40%" style="border-radius: 10px; box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);"> |
+
+<details>
+<summary>💻 Kattints ide a kapcsolódó TERMINAL RÉSZLETEK megtekintéséhez (Screenshotok)</summary>
+
+<br>
+
+<img src="https://github.com/dzoli15/var_kqt_feleves/blob/main/images/log.png?raw=true" width="75%" style="border-radius: 6px; border: 1px solid #ddd;"> <img src="https://github.com/dzoli15/var_kqt_feleves/blob/main/images/100_utvonal.png?raw=true" width="75%" style="border-radius: 6px; border: 1px solid #ddd;"> 
+
+> *A terminalképek a `pathfinder_node.cpp` és a `pathfinder_node_100.cpp` releváns részeit mutatják.*
+</details>
+
+---
 
 ### 🔄 Életciklus Diagram (Sequence)
 
