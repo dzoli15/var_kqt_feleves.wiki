@@ -1,6 +1,6 @@
 # 📘 Developer Handbook and System Architecture
 
-> This document provides insight "under the hood" of the `var_kqt_feleves` package. We discuss memory management, mathematical models, and the ROS 2 communication pipeline in detail.
+> This document provides insight "under the hood" of the `var_kqt_feleves` package. We discuss memory management, mathematical models, and the ROS2 communication pipeline in detail.
 
 ---
 
