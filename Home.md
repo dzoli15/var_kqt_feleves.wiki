@@ -4,7 +4,7 @@ This is the official documentation for the **ROS2 Maze Path Planner and Visualiz
 
 > **Language Selection / Nyelvválasztás**
 >
-> Please choose your preferred language below.
+> Please choose your preferred language below. <br>
 > Kérlek, válassz nyelvet az alábbiak közül.
 
 ---
