@@ -1,6 +1,6 @@
 # 👋 Welcome to the `var_kqt_feleves` Wiki
 
-This is the official documentation for the **ROS 2 Maze Path Planner and Visualizer** project.
+This is the official documentation for the **ROS2 Maze Path Planner and Visualizer** project.
 
 > **Language Selection / Nyelvválasztás**
 >
