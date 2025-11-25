@@ -176,8 +176,8 @@ The goal of `findAllPathsDFS` is not efficiency, but **completeness**. It finds 
 * **Method:** Classical recursion.
 * **Safety Lock:** This function is **disabled in Demo Mode (100x100)**, as the execution time and memory requirements would grow exponentially due to the massive number of branches.
 
-#### 🌳 Result: All Possible Paths
-DFS maps out every existing solution (the dense network in the image). This demonstrates the complexity of the graph.
+#### 🌳 Result:
+DFS maps out every existing solution. This demonstrates the complexity of the graph.
 
 <div align="center">
   <img src="https://github.com/dzoli15/var_kqt_feleves/blob/main/images/sok_lehetseges_utvonal_maze.png?raw=true" width="25%" style="border-radius: 10px; box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);">
