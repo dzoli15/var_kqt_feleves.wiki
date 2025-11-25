@@ -131,8 +131,8 @@ flowchart TD
     Empty -- NO --> Check
     Empty -- YES --> Done(["Done"])
     
-    style Push fill:#d4e157,stroke:#333
-    style Pop fill:#ffab91,stroke:#333
+    style Push fill:#d4e157,stroke:#333 ,color:#000000
+    style Pop fill:#ffab91,stroke:#333  ,color:#000000
 ```
 
 **Extra: Braiding**
