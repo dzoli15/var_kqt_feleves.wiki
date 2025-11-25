@@ -76,7 +76,7 @@ Ezek az osztályok "csomagolják be" a logikát, hogy kommunikálni tudjon a kü
 A rendszer hatékonysága a megfelelő adatszerkezet kiválasztásán múlik.
 
 ### 2.1 🔢 Belső Memória (C++ Heap)
-A `MazeSolver` osztály a labirintust egy **dinamikus 2D vektorban** tárolja. Bár az 1D vektor gyorsabb lenne, a 2D indexelés (`[y][x]`) jelentősen olvashatóbbá teszi az algoritmusokat.
+A `MazeSolver` osztály a labirintust egy **dinamikus 2D vektorban** tárolja. Bár az 1D vektor gyorsabb lenne, a 2D indexelés <br> (`[y][x]`) jelentősen olvashatóbbá teszi az algoritmusokat.
 
 ```cpp
 // maze_solver.hpp
