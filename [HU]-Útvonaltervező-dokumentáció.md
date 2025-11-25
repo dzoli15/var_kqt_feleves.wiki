@@ -176,8 +176,8 @@ A `findAllPathsDFS` célja nem a hatékonyság, hanem a **teljesség**. Megkeres
 * **Módszer:** Klasszikus rekurzió.
 * **Biztonsági Zár:** Ez a funkció a **Bemutató módban (100x100) le van tiltva**, mivel a rengeteg elágazás miatt a futási idő és a memóriaigény exponenciálisan nőne.
 
-#### 🌳 Eredmény: Minden Lehetséges Útvonal
-A DFS feltérképezi az összes létező megoldást (a képen a sűrű hálózat). Ez demonstrálja a gráf összetettségét.
+#### 🌳 Eredmény:
+A DFS feltérképezi az összes létező megoldást. Ez demonstrálja a gráf összetettségét.
 
 <div align="center">
   <img src="https://github.com/dzoli15/var_kqt_feleves/blob/main/images/sok_lehetseges_utvonal_maze.png?raw=true" width="25%" style="border-radius: 10px; box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);">
