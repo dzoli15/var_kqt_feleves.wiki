@@ -1,6 +1,6 @@
 # 📘 Fejlesztői Kézikönyv és Rendszerarchitektúra
 
-> Ez a dokumentum a `var_kqt_feleves` csomag "motorházteteje" alá enged betekintést. Részletesen tárgyaljuk a memóriakezelést, a matematikai modelleket és a ROS 2 kommunikációs pipeline-t.
+> Ez a dokumentum a `var_kqt_feleves` csomag "motorházteteje" alá enged betekintést. Részletesen tárgyaljuk a memóriakezelést, a matematikai modelleket és a ROS2 kommunikációs pipeline-t.
 
 ---
 
